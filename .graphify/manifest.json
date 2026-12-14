@@ -1,1 +1,70 @@
-{}
+{
+  "c:/Users/Alejandro/Desktop/Duo-Fit/eslint.config.js": {
+    "mtime": 1797234705174.9285,
+    "hash": "3aa4b57d7f08181d86bde52a4dcb7f22"
+  },
+  "c:/Users/Alejandro/Desktop/Duo-Fit/src/App.jsx": {
+    "mtime": 1797240291009.682,
+    "hash": "09705efd37c74b7f04dd27d7e73a7709"
+  },
+  "c:/Users/Alejandro/Desktop/Duo-Fit/src/components/Leaderboard.jsx": {
+    "mtime": 1797239492661.4739,
+    "hash": "cbc2b39478cce92fa02b25e858f17c63"
+  },
+  "c:/Users/Alejandro/Desktop/Duo-Fit/src/components/Navbar.jsx": {
+    "mtime": 1797239616932.7473,
+    "hash": "350834511f66bc752076eeb50417246a"
+  },
+  "c:/Users/Alejandro/Desktop/Duo-Fit/src/components/StatCard.jsx": {
+    "mtime": 1797234963905.5242,
+    "hash": "1f705e8db71de5613298437636a204fc"
+  },
+  "c:/Users/Alejandro/Desktop/Duo-Fit/src/main.jsx": {
+    "mtime": 1797235101746.092,
+    "hash": "782970e72e6372a389421d455825626a"
+  },
+  "c:/Users/Alejandro/Desktop/Duo-Fit/src/pages/Activities.jsx": {
+    "mtime": 1797235719674.28,
+    "hash": "0330b3f75870012b9a5241fb9f80d3b0"
+  },
+  "c:/Users/Alejandro/Desktop/Duo-Fit/src/pages/Calendar.jsx": {
+    "mtime": 1797239646718.898,
+    "hash": "a0b6f1033ecab788826fd800c416938b"
+  },
+  "c:/Users/Alejandro/Desktop/Duo-Fit/src/pages/Dashboard.jsx": {
+    "mtime": 1797239909481.2964,
+    "hash": "e376b13c76f86ff9de650a25021c54d1"
+  },
+  "c:/Users/Alejandro/Desktop/Duo-Fit/src/pages/History.jsx": {
+    "mtime": 1797240114960.1577,
+    "hash": "a2e80580ae50b33972d6c9b09643b90e"
+  },
+  "c:/Users/Alejandro/Desktop/Duo-Fit/src/pages/Login.jsx": {
+    "mtime": 1797238562842.7388,
+    "hash": "7ddc527978589dec25abe1ec79d9aaa9"
+  },
+  "c:/Users/Alejandro/Desktop/Duo-Fit/src/pages/Profile.jsx": {
+    "mtime": 1797235230157.1711,
+    "hash": "1e81772855fa90c6dafbabbb626b6261"
+  },
+  "c:/Users/Alejandro/Desktop/Duo-Fit/src/pages/Ranking.jsx": {
+    "mtime": 1797239480850.6914,
+    "hash": "fab8d9d2e627665ae26fa38cc4bb63fe"
+  },
+  "c:/Users/Alejandro/Desktop/Duo-Fit/src/services/auth.js": {
+    "mtime": 1797238501902.0964,
+    "hash": "5212e7097f41dc8560edfb93d8eb7be7"
+  },
+  "c:/Users/Alejandro/Desktop/Duo-Fit/src/services/supabase.js": {
+    "mtime": 1797238872979.4075,
+    "hash": "cbb79e75b551fbff28d1c40c0d3c49b1"
+  },
+  "c:/Users/Alejandro/Desktop/Duo-Fit/src/services/test-supabase.js": {
+    "mtime": 1797238230377.0662,
+    "hash": "f51012e9b1ab6668ce4456692cb922ee"
+  },
+  "c:/Users/Alejandro/Desktop/Duo-Fit/vite.config.js": {
+    "mtime": 1797240777022.9697,
+    "hash": "8f899f5b68580a12aecea4ef24e3546a"
+  }
+}

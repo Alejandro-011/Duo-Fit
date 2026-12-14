@@ -12,6 +12,65 @@ import Calendar from './pages/Calendar';
 
 import './styles/global.css';
 
+
+function getStreakStats(userActivities) {
+  const days = new Set(
+    userActivities.map((activity) => {
+      const date = new Date(activity.created_at || activity.date);
+
+      const year = date.getFullYear();
+      const month = String(date.getMonth() + 1).padStart(2, '0');
+      const day = String(date.getDate()).padStart(2, '0');
+
+      return `${year}-${month}-${day}`;
+    })
+  );
+
+  const today = new Date();
+  today.setHours(12, 0, 0, 0);
+
+  const getDateKey = (date) => {
+    const year = date.getFullYear();
+    const month = String(date.getMonth() + 1).padStart(2, '0');
+    const day = String(date.getDate()).padStart(2, '0');
+
+    return `${year}-${month}-${day}`;
+  };
+
+  // Calcular racha actual
+  let current = 0;
+  const cursor = new Date(today);
+
+  if (!days.has(getDateKey(cursor))) {
+    cursor.setDate(cursor.getDate() - 1);
+  }
+
+  while (days.has(getDateKey(cursor))) {
+    current++;
+    cursor.setDate(cursor.getDate() - 1);
+  }
+
+  // Calcular mejor racha histórica
+  let best = 0;
+
+  for (const day of days) {
+    let streak = 1;
+    const cursorDate = new Date(`${day}T12:00:00`);
+
+    while (true) {
+      cursorDate.setDate(cursorDate.getDate() + 1);
+
+      if (!days.has(getDateKey(cursorDate))) break;
+
+      streak++;
+    }
+
+    best = Math.max(best, streak);
+  }
+
+  return { current, best };
+}
+
 function App() {
   const [session, setSession] = useState(null);
   const [checkingSession, setCheckingSession] = useState(true);
@@ -171,6 +230,21 @@ function App() {
       date: activity.created_at,
     }));
 
+  const streaks = profiles.map((profile) => {
+  const userActivities = activities.filter(
+    (activity) => activity.user_id === profile.id
+  );
+
+  return {
+    userId: profile.id,
+    name: profile.display_name,
+    ...getStreakStats(userActivities),
+  };
+});
+
+const myStreak = streaks.find(
+  (streak) => streak.userId === user.id
+);
   const weekStart = new Date();
   weekStart.setHours(0, 0, 0, 0);
   weekStart.setDate(
@@ -205,6 +279,8 @@ const pages = {
     <Dashboard
       activities={myActivities}
       players={players}
+      streaks={streaks}
+      myStreak={myStreak}
       onNavigate={setPage}
     />
   ),

@@ -20,8 +20,14 @@ const activityIcons = {
   Caminar: Footprints,
 };
 
-export default function Dashboard({ activities = [], players = [], onNavigate }) {  const recentActivities = activities.slice(0, 3);
-
+export default function Dashboard({
+  activities = [],
+  players = [],
+  streaks = [],
+  myStreak,
+  onNavigate,
+}) {
+  const recentActivities = activities.slice(0, 3);
   const totalPoints = activities.reduce(
     (total, activity) => total + Number(activity.points || 0),
     0
@@ -77,11 +83,37 @@ export default function Dashboard({ activities = [], players = [], onNavigate })
           />
 
           <StatCard
-            title="Racha actual"
-            value="0 días"
-            subtitle="Próximamente"
+            title="Mi racha actual"
+            value={`${myStreak?.current ?? 0} días`}
+            subtitle={`Récord: ${myStreak?.best ?? 0} días`}
             type="calories"
           />
+        </section>
+        
+        <section className="panel" style={{ marginBottom: '24px' }}>
+          <div className="section-heading">
+            <div>
+              <span className="eyebrow">CONSTANCIA</span>
+              <h3>Rachas del dúo 🔥</h3>
+            </div>
+          </div>
+
+          {streaks.map((streak) => (
+            <div className="activity-item" key={streak.userId}>
+              <div className="activity-icon gym">
+                <Flame size={20} />
+              </div>
+
+              <div className="activity-info">
+                <strong>{streak.name}</strong>
+                <span>Récord personal: {streak.best} días</span>
+              </div>
+
+              <strong className="positive">
+                {streak.current} días 🔥
+              </strong>
+            </div>
+          ))}
         </section>
 
         <div className="content-grid">
