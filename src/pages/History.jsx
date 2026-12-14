@@ -18,6 +18,7 @@ const activityIcons = {
   Caminar: Footprints,
   Natación: Waves,
   'Otros deportes': Activity,
+  Pasos: Footprints,
 };
 
 export default function History({
@@ -74,7 +75,11 @@ export default function History({
                   <div className="activity-info">
                     <strong>{item.sport}</strong>
                     <span>
-                      {item.minutes} minutos ·{' '}
+                      {item.sport === 'Pasos'
+                        ? `${Number(item.steps || 0).toLocaleString('es-ES')} pasos`
+                        : `${item.minutes} minutos`
+                      }
+                      {' · '}
                       {new Date(item.date).toLocaleDateString('es-ES')}
                     </span>
 

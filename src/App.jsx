@@ -175,11 +175,14 @@ function App() {
     return { error: null };
   };
 
+
   const addActivity = async (activity) => {
+    const userId = session.user.id;
+
     const { data: membership, error: membershipError } = await supabase
       .from('duo_members')
       .select('duo_id')
-      .eq('user_id', session.user.id)
+      .eq('user_id', userId)
       .single();
 
     if (membershipError || !membership) {
@@ -187,16 +190,75 @@ function App() {
       return { error: membershipError || new Error('No se encontró el grupo.') };
     }
 
+    const activityData = {
+      user_id: userId,
+      duo_id: membership.duo_id,
+      sport: activity.sport,
+      minutes: activity.minutes,
+      steps: activity.steps || 0,
+      description: activity.description,
+      points: activity.points,
+    };
+
+    // Si son pasos, buscar el registro de hoy.
+    if (activity.sport === 'Pasos') {
+      const now = new Date();
+      const startOfDay = new Date(
+        now.getFullYear(),
+        now.getMonth(),
+        now.getDate()
+      );
+      const startOfTomorrow = new Date(
+        now.getFullYear(),
+        now.getMonth(),
+        now.getDate() + 1
+      );
+
+      const { data: existing, error: searchError } = await supabase
+        .from('activities')
+        .select('id')
+        .eq('user_id', userId)
+        .eq('sport', 'Pasos')
+        .gte('created_at', startOfDay.toISOString())
+        .lt('created_at', startOfTomorrow.toISOString())
+        .order('created_at', { ascending: false })
+        .limit(1)
+        .maybeSingle();
+
+      if (searchError) {
+        console.error('Error buscando pasos:', searchError);
+        return { error: searchError };
+      }
+
+      // Si ya existe, actualizarlo.
+      if (existing) {
+        const { data, error } = await supabase
+          .from('activities')
+          .update(activityData)
+          .eq('id', existing.id)
+          .eq('user_id', userId)
+          .select()
+          .single();
+
+        if (error) {
+          console.error('Error actualizando pasos:', error);
+          return { error };
+        }
+
+        setActivities((current) => [
+          { ...data, date: data.created_at },
+          ...current.filter((item) => item.id !== data.id),
+        ]);
+
+        return { error: null };
+      }
+    }
+
+    // Si es otra actividad, o todavía no hay pasos registrados hoy,
+    // crear un registro nuevo.
     const { data, error } = await supabase
       .from('activities')
-      .insert({
-        user_id: session.user.id,
-        duo_id: membership.duo_id,
-        sport: activity.sport,
-        minutes: activity.minutes,
-        description: activity.description,
-        points: activity.points,
-      })
+      .insert(activityData)
       .select()
       .single();
 
@@ -212,6 +274,7 @@ function App() {
 
     return { error: null };
   };
+
 
   if (checkingSession) {
     return <div style={{ background: '#090d0b', minHeight: '100vh' }} />;
@@ -229,6 +292,24 @@ function App() {
       ...activity,
       date: activity.created_at,
     }));
+  
+    const today = new Date();
+
+  const todaySteps = myActivities
+    .filter((activity) => {
+      const activityDate = new Date(activity.created_at);
+
+      return (
+        activity.sport === 'Pasos' &&
+        activityDate.getFullYear() === today.getFullYear() &&
+        activityDate.getMonth() === today.getMonth() &&
+        activityDate.getDate() === today.getDate()
+      );
+    })
+    .sort(
+      (a, b) =>
+        new Date(b.created_at) - new Date(a.created_at)
+    )[0]?.steps || 0;
 
   const streaks = profiles.map((profile) => {
   const userActivities = activities.filter(
@@ -279,6 +360,7 @@ const pages = {
     <Dashboard
       activities={myActivities}
       players={players}
+      todaySteps={todaySteps}
       streaks={streaks}
       myStreak={myStreak}
       onNavigate={setPage}

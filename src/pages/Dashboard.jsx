@@ -5,6 +5,8 @@ import {
   Footprints,
   Dumbbell,
   Bike,
+  Waves,
+  Activity,
   Flame,
   Plus,
 } from 'lucide-react';
@@ -18,6 +20,9 @@ const activityIcons = {
   Correr: Footprints,
   Bicicleta: Bike,
   Caminar: Footprints,
+  Natación: Waves,
+  'Otros deportes': Activity,
+  Pasos: Footprints,
 };
 
 export default function Dashboard({
@@ -25,13 +30,19 @@ export default function Dashboard({
   players = [],
   streaks = [],
   myStreak,
+  todaySteps = 0,
   onNavigate,
 }) {
   const recentActivities = activities.slice(0, 3);
+
   const totalPoints = activities.reduce(
     (total, activity) => total + Number(activity.points || 0),
     0
   );
+
+  const totalWorkouts = activities.filter(
+    (activity) => activity.sport !== 'Pasos'
+  ).length;
 
   return (
     <div className="app-layout">
@@ -63,8 +74,8 @@ export default function Dashboard({
         <section className="stats-grid">
           <StatCard
             title="Pasos de hoy"
-            value="0"
-            subtitle="Pendiente de sincronización"
+            value={todaySteps.toLocaleString('es-ES')}
+            subtitle="Registrados manualmente"
             type="steps"
           />
 
@@ -77,7 +88,7 @@ export default function Dashboard({
 
           <StatCard
             title="Entrenamientos"
-            value={activities.length}
+            value={totalWorkouts}
             subtitle="Actividades registradas"
             type="workouts"
           />
@@ -89,7 +100,7 @@ export default function Dashboard({
             type="calories"
           />
         </section>
-        
+
         <section className="panel" style={{ marginBottom: '24px' }}>
           <div className="section-heading">
             <div>
@@ -118,6 +129,7 @@ export default function Dashboard({
 
         <div className="content-grid">
           <Leaderboard players={players} />
+
           <section className="panel">
             <div className="section-heading">
               <div>
@@ -130,12 +142,13 @@ export default function Dashboard({
 
             {recentActivities.length === 0 ? (
               <p className="empty-state">
-                Todavía no has registrado entrenamientos.
+                Todavía no has registrado actividades.
                 ¡Empieza hoy!
               </p>
             ) : (
               recentActivities.map((activity) => {
                 const Icon = activityIcons[activity.sport] || Flame;
+                const isSteps = activity.sport === 'Pasos';
 
                 return (
                   <div className="activity-item" key={activity.id}>
@@ -146,13 +159,17 @@ export default function Dashboard({
                     <div className="activity-info">
                       <strong>{activity.sport}</strong>
                       <span>
-                        {activity.minutes} minutos ·{' '}
+                        {isSteps
+                          ? `${Number(activity.steps || 0).toLocaleString('es-ES')} pasos`
+                          : `${activity.minutes} minutos`
+                        }
+                        {' · '}
                         {new Date(activity.date).toLocaleDateString('es-ES')}
                       </span>
                     </div>
 
                     <strong className="positive">
-                     +{Number(activity.points).toLocaleString('es-ES')} pts
+                      +{Number(activity.points || 0).toLocaleString('es-ES')} pts
                     </strong>
                   </div>
                 );

@@ -242,8 +242,12 @@ export default function Calendar({ activities = [], onNavigate }) {
               >
                 <div className="activity-info">
                   <strong>{activity.sport}</strong>
-                  <span>{activity.minutes} minutos</span>
-                </div>
+                  <span>
+                    {activity.sport === 'Pasos'
+                      ? `${Number(activity.steps || 0).toLocaleString('es-ES')} pasos`
+                      : `${activity.minutes} minutos`
+                    }
+                  </span>                </div>
                 <strong className="positive">
                   +{Number(activity.points || 0)} pts
                 </strong>
