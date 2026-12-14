@@ -1,0 +1,146 @@
+
+import {
+  Bell,
+  ArrowUpRight,
+  Footprints,
+  Dumbbell,
+  Bike,
+  Flame,
+  Plus,
+} from 'lucide-react';
+
+import Navbar from '../components/Navbar';
+import StatCard from '../components/StatCard';
+import Leaderboard from '../components/Leaderboard';
+
+const activityIcons = {
+  Gimnasio: Dumbbell,
+  Correr: Footprints,
+  Bicicleta: Bike,
+  Caminar: Footprints,
+};
+
+export default function Dashboard({ activities = [], players = [], onNavigate }) {  const recentActivities = activities.slice(0, 3);
+
+  const totalPoints = activities.reduce(
+    (total, activity) => total + Number(activity.points || 0),
+    0
+  );
+
+  return (
+    <div className="app-layout">
+      <Navbar page="Inicio" onNavigate={onNavigate} />
+
+      <main className="main-content">
+        <header className="topbar">
+          <div>
+            <span className="eyebrow">DUO FIT · TU ESPACIO</span>
+            <h1>¡Vamos a por ello! <span>👋</span></h1>
+            <p>Hoy es un buen día para superar tus límites.</p>
+          </div>
+
+          <button className="notification-button">
+            <Bell size={20} />
+          </button>
+        </header>
+
+        <section className="welcome-card">
+          <div>
+            <span className="eyebrow">PUNTOS REGISTRADOS</span>
+            <h2>{totalPoints.toLocaleString('es-ES')} <span>PTS</span></h2>
+            <p>¡Cada entrenamiento cuenta!</p>
+          </div>
+
+          <div className="welcome-trophy">🏆</div>
+        </section>
+
+        <section className="stats-grid">
+          <StatCard
+            title="Pasos de hoy"
+            value="0"
+            subtitle="Pendiente de sincronización"
+            type="steps"
+          />
+
+          <StatCard
+            title="Puntos registrados"
+            value={totalPoints.toLocaleString('es-ES')}
+            subtitle="Tus actividades"
+            type="points"
+          />
+
+          <StatCard
+            title="Entrenamientos"
+            value={activities.length}
+            subtitle="Actividades registradas"
+            type="workouts"
+          />
+
+          <StatCard
+            title="Racha actual"
+            value="0 días"
+            subtitle="Próximamente"
+            type="calories"
+          />
+        </section>
+
+        <div className="content-grid">
+          <Leaderboard players={players} />
+          <section className="panel">
+            <div className="section-heading">
+              <div>
+                <span className="eyebrow">TU MOVIMIENTO</span>
+                <h3>Actividad reciente</h3>
+              </div>
+
+              <ArrowUpRight size={20} />
+            </div>
+
+            {recentActivities.length === 0 ? (
+              <p className="empty-state">
+                Todavía no has registrado entrenamientos.
+                ¡Empieza hoy!
+              </p>
+            ) : (
+              recentActivities.map((activity) => {
+                const Icon = activityIcons[activity.sport] || Flame;
+
+                return (
+                  <div className="activity-item" key={activity.id}>
+                    <div className="activity-icon gym">
+                      <Icon size={20} />
+                    </div>
+
+                    <div className="activity-info">
+                      <strong>{activity.sport}</strong>
+                      <span>
+                        {activity.minutes} minutos ·{' '}
+                        {new Date(activity.date).toLocaleDateString('es-ES')}
+                      </span>
+                    </div>
+
+                    <strong className="positive">
+                     +{Number(activity.points).toLocaleString('es-ES')} pts
+                    </strong>
+                  </div>
+                );
+              })
+            )}
+
+            <button
+              className="add-activity"
+              onClick={() => onNavigate('Actividad')}
+            >
+              <Plus size={19} />
+              Añadir actividad
+            </button>
+          </section>
+        </div>
+
+        <footer className="dashboard-footer">
+          DUO FIT <span>·</span> COMPETE TOGETHER.
+        </footer>
+      </main>
+    </div>
+  );
+}
