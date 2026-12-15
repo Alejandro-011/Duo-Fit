@@ -354,6 +354,26 @@ const myStreak = streaks.find(
       position: index + 1,
     }));
 
+    const globalPlayers = profiles
+  .map((profile) => {
+    const points = activities
+      .filter((activity) => activity.user_id === profile.id)
+      .reduce(
+        (total, activity) => total + Number(activity.points || 0),
+        0
+      );
+
+    return {
+      name: profile.display_name,
+      points,
+      color: profile.display_name === 'Karol' ? 'pink' : 'green',
+    };
+  })
+  .sort((a, b) => b.points - a.points)
+  .map((player, index) => ({
+    ...player,
+    position: index + 1,
+  }));
 
 const pages = {
   Inicio: (
@@ -377,6 +397,7 @@ const pages = {
   Ranking: (
     <Ranking
       players={players}
+      globalPlayers={globalPlayers}
       onNavigate={setPage}
     />
   ),

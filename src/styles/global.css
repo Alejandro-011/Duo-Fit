@@ -548,3 +548,31 @@ button {
     grid-template-columns: repeat(2, 1fr);
   }
 }
+
+.ranking-tabs {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 24px;
+}
+
+.ranking-tabs button {
+  padding: 11px 22px;
+  border: 1px solid #29352e;
+  border-radius: 10px;
+  background: #111a14;
+  color: #aab5ad;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.ranking-tabs button.active {
+  background: #b6f36b;
+  color: #10170c;
+  border: 1px solid #b6f36b;
+}
+
+.ranking-tabs button:hover:not(.active) {
+  background: #1b2920;
+  color: #ffffff;
+}

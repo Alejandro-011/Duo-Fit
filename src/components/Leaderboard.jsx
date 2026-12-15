@@ -1,14 +1,15 @@
 
 import { Trophy } from 'lucide-react';
 
-export default function Leaderboard({ players = [] }) {
-  return (
+export default function Leaderboard({
+  players = [],
+  title = 'Ranking semanal',
+}) {  return (
     <section className="panel leaderboard">
       <div className="section-heading">
         <div>
           <span className="eyebrow">COMPETICIÓN</span>
-          <h3>Ranking semanal</h3>
-        </div>
+            <h3>{title}</h3></div>
         <Trophy size={22} />
       </div>
 

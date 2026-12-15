@@ -82,7 +82,7 @@ export default function Dashboard({
           <StatCard
             title="Puntos registrados"
             value={totalPoints.toLocaleString('es-ES')}
-            subtitle="Tus actividades"
+            subtitle="Tus puntos acumulados"
             type="points"
           />
 
